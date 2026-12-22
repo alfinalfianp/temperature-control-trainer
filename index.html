@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<title>Temperature Control Trainer | Portal Praktikum</title>
+<style>
+:root{--navy:#10243a;--navy2:#183653;--blue:#2477c8;--cyan:#35b8c9;--ink:#172b3d;--muted:#637487;--bg:#f3f7fb;--line:#dce6ef;--white:#fff;--orange:#ef9b3d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,var(--navy),#1b496c);color:white;padding:18px max(5vw,22px);position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #0b203322}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;letter-spacing:.2px}.brand small{display:block;font-size:11px;font-weight:500;color:#b8d2e7;letter-spacing:1.4px;text-transform:uppercase}
+nav{display:flex;gap:7px;flex-wrap:wrap}nav a{color:#eaf4fb;text-decoration:none;padding:8px 11px;border-radius:8px;font-size:13px}nav a:hover,nav a.active{background:#ffffff20}
+main{max-width:1180px;margin:auto;padding:34px 22px 70px}.hero{background:linear-gradient(115deg,#10243a,#1c5277);color:white;border-radius:22px;padding:48px;display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center;overflow:hidden;position:relative}.eyebrow{color:#7fe0e5;text-transform:uppercase;letter-spacing:2px;font-weight:700;font-size:12px}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:12px 0}.hero p{color:#d2e3f0;max-width:650px}.hero-art{min-height:220px;display:grid;place-items:center}.thermo{width:130px;height:220px;border:8px solid #d9edf7;border-radius:60px 60px 48px 48px;position:relative;box-shadow:0 0 0 14px #ffffff0d}.thermo:before{content:"";position:absolute;bottom:-28px;left:22px;width:70px;height:70px;border-radius:50%;background:#f08b46;border:8px solid #d9edf7}.thermo:after{content:"";position:absolute;bottom:25px;left:48px;width:20px;height:125px;border-radius:20px;background:linear-gradient(#f5b24c,#ef7545)}
+.btn{display:inline-block;background:#fff;color:var(--navy);padding:11px 17px;border-radius:9px;text-decoration:none;font-weight:700;margin:10px 8px 0 0}.btn.alt{background:#ffffff18;color:white;border:1px solid #ffffff55}
+.section{margin-top:48px;scroll-margin-top:95px}.section-head{margin-bottom:18px}.section-head .eyebrow{color:var(--blue)}h2{font-size:27px;margin:4px 0;color:var(--navy)}.lead{color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:21px;box-shadow:0 5px 18px #18365308}.card h3{margin:8px 0 5px;color:var(--navy);font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}.ico{width:42px;height:42px;border-radius:12px;background:#e8f4fb;display:grid;place-items:center;font-size:21px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:22px}.panel h3{margin-top:0;color:var(--navy)}ul,ol{padding-left:21px}li{margin:7px 0}.pill{display:inline-block;background:#e8f4fb;color:#1d649c;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700;margin:3px}
+table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px}th{background:#eaf2f8;color:var(--navy)}tr:last-child td{border-bottom:0}
+.flow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}.step{flex:1;min-width:145px;background:white;border:1px solid var(--line);border-radius:13px;padding:15px;text-align:center}.step b{display:block;color:var(--blue);font-size:13px}.arrow{align-self:center;color:var(--blue);font-size:22px}
+.note{border-left:4px solid var(--orange);background:#fff8ee;padding:13px 16px;border-radius:8px;color:#74512b;font-size:14px}
+footer{background:var(--navy);color:#d1e0ed;padding:28px 22px;text-align:center}footer strong{color:white}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:32px}.hero-art{min-height:180px}.cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}nav{gap:2px}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.hero{padding:25px}.hero-art{display:none}main{padding:22px 15px 50px}nav a{font-size:12px;padding:7px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">TEMPERATURE CONTROL TRAINER<small>Portal Praktikum · Teknik Elektro</small></div>
+<nav><a href="#beranda">Beranda</a><a href="#panduan">Panduan</a><a href="#komponen">Komponen</a><a href="#wiring">Wiring</a><a href="#prinsip">Prinsip Kerja</a><a href="#tim">Tim</a></nav></div></header>
+<main>
+<section class="hero" id="beranda"><div><div class="eyebrow">Arduino Uno Based Learning Trainer</div><h1>Temperature<br>Control Trainer</h1><p>Media pembelajaran sistem kendali suhu berbasis Arduino Uno. Pengguna dapat mengatur setpoint, membaca suhu, serta mempelajari kerja heater dan fan secara otomatis.</p><a class="btn" href="#panduan">Mulai Panduan</a><a class="btn alt" href="#komponen">Lihat Komponen</a></div><div class="hero-art"><div class="thermo"></div></div></section>
+
+<section class="section"><div class="section-head"><div class="eyebrow">Overview</div><h2>Tentang Trainer</h2><p class="lead">Sistem kendali suhu sederhana dengan metode umpan balik (closed-loop control).</p></div>
+<div class="cards">
+<div class="card"><div class="ico">🌡️</div><h3>Monitoring Suhu</h3><p>Sensor DS18B20 membaca temperatur ruang trainer dan mengirimkan data ke Arduino Uno.</p></div>
+<div class="card"><div class="ico">🎛️</div><h3>Pengaturan Setpoint</h3><p>Potensiometer 100K digunakan untuk mengatur target suhu pada rentang sekitar 20–47 °C.</p></div>
+<div class="card"><div class="ico">♨️</div><h3>Kendali Otomatis</h3><p>Arduino mengatur heater 12V dan fan 12V melalui modul relay berdasarkan suhu aktual.</p></div>
+</div></section>
+
+<section class="section" id="panduan"><div class="section-head"><div class="eyebrow">User guide</div><h2>Panduan Operasional</h2><p class="lead">Urutan dasar penggunaan alat saat praktikum.</p></div>
+<div class="two"><div class="panel"><h3>Langkah Pengoperasian</h3><ol><li>Pastikan seluruh kabel sensor, LCD, relay, heater, dan fan terpasang dengan benar.</li><li>Pastikan sumber daya Arduino dan rangkaian beban 12V tersedia sesuai spesifikasi.</li><li>Nyalakan trainer dan tunggu pembacaan sensor muncul pada LCD.</li><li>Putar potensiometer untuk menentukan setpoint suhu.</li><li>Amati perubahan suhu serta indikator kerja heater dan fan.</li><li>Matikan catu daya setelah praktikum selesai.</li></ol></div>
+<div class="panel"><h3>Hal yang Perlu Diperhatikan</h3><ul><li>Jangan menyentuh elemen heater ketika sedang beroperasi.</li><li>Pastikan polaritas catu daya DC benar.</li><li>Pastikan ground rangkaian kontrol dan driver sesuai rancangan.</li><li>Jangan menghubungkan beban 12V langsung ke pin Arduino.</li><li>Periksa kembali kondisi kabel sebelum menyalakan trainer.</li></ul></div></div></section>
+
+<section class="section" id="komponen"><div class="section-head"><div class="eyebrow">Hardware</div><h2>Komponen Utama</h2><p class="lead">Komponen penyusun sistem Temperature Control Trainer.</p></div>
+<div class="cards">
+<div class="card"><div class="ico">🧠</div><h3>Arduino Uno</h3><p>Kontroler utama untuk membaca sensor dan mengendalikan output.</p></div>
+<div class="card"><div class="ico">🌡️</div><h3>Sensor DS18B20</h3><p>Sensor digital untuk mengukur temperatur pada ruang trainer.</p></div>
+<div class="card"><div class="ico">🎚️</div><h3>Potensiometer 100K</h3><p>Input analog untuk mengatur setpoint suhu.</p></div>
+<div class="card"><div class="ico">♨️</div><h3>PTC Heater 12V</h3><p>Elemen pemanas untuk menaikkan temperatur ruang.</p></div>
+<div class="card"><div class="ico">🌀</div><h3>Fan DC 12V</h3><p>Kipas untuk membantu menurunkan temperatur ruang.</p></div>
+<div class="card"><div class="ico">🔌</div><h3>Relay 2 Channel</h3><p>Sakelar elektrik untuk mengendalikan heater dan fan.</p></div>
+<div class="card"><div class="ico">📟</div><h3>LCD I2C 16×2</h3><p>Menampilkan suhu aktual dan nilai setpoint.</p></div>
+<div class="card"><div class="ico">💡</div><h3>LED Indikator</h3><p>Memberikan indikasi status kerja sistem sesuai program.</p></div>
+<div class="card"><div class="ico">🔋</div><h3>Power Supply DC</h3><p>Menyuplai kebutuhan tegangan kontrol dan beban 12V.</p></div>
+</div></section>
+
+<section class="section" id="wiring"><div class="section-head"><div class="eyebrow">Electrical connection</div><h2>Wiring & Koneksi</h2><p class="lead">Tabel berikut adalah contoh pemetaan pin awal. Cocokkan dengan wiring dan sketch final sebelum perakitan.</p></div>
+<div class="panel"><table><thead><tr><th>Komponen</th><th>Koneksi Arduino Uno</th><th>Keterangan</th></tr></thead><tbody>
+<tr><td>DS18B20 DATA</td><td>Digital D2</td><td>Gunakan resistor pull-up 4,7 kΩ antara DATA dan 5V.</td></tr>
+<tr><td>Relay Heater IN</td><td>Digital D7</td><td>Melalui modul relay.</td></tr>
+<tr><td>Relay Fan IN</td><td>Digital D8</td><td>Melalui modul relay.</td></tr>
+<tr><td>Potensiometer (wiper)</td><td>Analog A0</td><td>Ujung potensiometer ke 5V dan GND.</td></tr>
+<tr><td>LCD SDA</td><td>A4</td><td>Antarmuka I2C.</td></tr>
+<tr><td>LCD SCL</td><td>A5</td><td>Antarmuka I2C.</td></tr>
+<tr><td>LED indikator</td><td>Pin digital sesuai sketch</td><td>Gunakan resistor pembatas arus.</td></tr>
+</tbody></table></div>
+<p class="note">Catatan: pemetaan pin di atas merupakan template awal, bukan verifikasi rangkaian fisik. Pastikan nomor pin, alamat LCD, logika relay aktif LOW/HIGH, dan kebutuhan catu daya sama dengan program serta wiring final alat.</p></section>
+
+<section class="section" id="prinsip"><div class="section-head"><div class="eyebrow">System operation</div><h2>Prinsip Kerja Sistem</h2><p class="lead">Sistem bekerja dengan membandingkan suhu aktual terhadap setpoint yang dipilih pengguna.</p></div>
+<div class="flow"><div class="step"><b>01 · INPUT</b>Potensiometer mengatur setpoint</div><div class="arrow">→</div><div class="step"><b>02 · SENSOR</b>DS18B20 membaca suhu aktual</div><div class="arrow">→</div><div class="step"><b>03 · CONTROLLER</b>Arduino membandingkan suhu dan setpoint</div><div class="arrow">→</div><div class="step"><b>04 · OUTPUT</b>Relay mengendalikan heater / fan</div></div>
+<div class="two" style="margin-top:18px"><div class="panel"><h3>Saat suhu di bawah setpoint</h3><span class="pill">Heater ON</span><span class="pill">Fan OFF</span><p class="lead">Heater bekerja untuk menaikkan temperatur.</p></div><div class="panel"><h3>Saat suhu di atas setpoint</h3><span class="pill">Heater OFF</span><span class="pill">Fan ON</span><p class="lead">Fan bekerja untuk membantu menurunkan temperatur.</p></div></div>
+<div class="panel" style="margin-top:18px"><h3>Parameter Kendali</h3><table><tbody><tr><td>Setpoint</td><td>Rentang pengaturan sekitar 20–47 °C</td></tr><tr><td>Metode kendali</td><td>On-Off dengan hysteresis</td></tr><tr><td>Hysteresis</td><td>2 °C (sesuai pengaturan program)</td></tr><tr><td>Aktuator</td><td>PTC Heater 12V dan Fan DC 12V</td></tr></tbody></table></div></section>
+
+<section class="section" id="tim"><div class="section-head"><div class="eyebrow">Project profile</div><h2>Informasi Tim Pembuat</h2><p class="lead">Identitas proyek akademik.</p></div>
+<div class="panel"><h3>Temperature Control Trainer</h3><p><strong>Program Studi:</strong> Teknik Elektro</p><p><strong>Institusi:</strong> Universitas Pamulang</p><p><strong>Mata Kuliah:</strong> Sensor dan Aktuator</p><p><strong>Nama anggota:</strong> [Isi nama anggota kelompok]</p><p><strong>Dosen pengampu:</strong> [Isi nama dosen]</p><p><strong>Tahun:</strong> 2026</p></div></section>
+</main>
+<footer><strong>Temperature Control Trainer Portal</strong><br>Teknik Elektro · Universitas Pamulang<br><small>Media informasi dan panduan praktikum</small></footer>
+</body></html>
