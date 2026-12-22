@@ -1,78 +1,864 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10243a">
-<title>Temperature Control Trainer | Portal Praktikum</title>
-<style>
-:root{--navy:#10243a;--navy2:#183653;--blue:#2477c8;--cyan:#35b8c9;--ink:#172b3d;--muted:#637487;--bg:#f3f7fb;--line:#dce6ef;--white:#fff;--orange:#ef9b3d}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,Segoe UI,Arial,sans-serif}
-header{background:linear-gradient(120deg,var(--navy),#1b496c);color:white;padding:18px max(5vw,22px);position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #0b203322}
-.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;letter-spacing:.2px}.brand small{display:block;font-size:11px;font-weight:500;color:#b8d2e7;letter-spacing:1.4px;text-transform:uppercase}
-nav{display:flex;gap:7px;flex-wrap:wrap}nav a{color:#eaf4fb;text-decoration:none;padding:8px 11px;border-radius:8px;font-size:13px}nav a:hover,nav a.active{background:#ffffff20}
-main{max-width:1180px;margin:auto;padding:34px 22px 70px}.hero{background:linear-gradient(115deg,#10243a,#1c5277);color:white;border-radius:22px;padding:48px;display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center;overflow:hidden;position:relative}.eyebrow{color:#7fe0e5;text-transform:uppercase;letter-spacing:2px;font-weight:700;font-size:12px}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:12px 0}.hero p{color:#d2e3f0;max-width:650px}.hero-art{min-height:220px;display:grid;place-items:center}.thermo{width:130px;height:220px;border:8px solid #d9edf7;border-radius:60px 60px 48px 48px;position:relative;box-shadow:0 0 0 14px #ffffff0d}.thermo:before{content:"";position:absolute;bottom:-28px;left:22px;width:70px;height:70px;border-radius:50%;background:#f08b46;border:8px solid #d9edf7}.thermo:after{content:"";position:absolute;bottom:25px;left:48px;width:20px;height:125px;border-radius:20px;background:linear-gradient(#f5b24c,#ef7545)}
-.btn{display:inline-block;background:#fff;color:var(--navy);padding:11px 17px;border-radius:9px;text-decoration:none;font-weight:700;margin:10px 8px 0 0}.btn.alt{background:#ffffff18;color:white;border:1px solid #ffffff55}
-.section{margin-top:48px;scroll-margin-top:95px}.section-head{margin-bottom:18px}.section-head .eyebrow{color:var(--blue)}h2{font-size:27px;margin:4px 0;color:var(--navy)}.lead{color:var(--muted);margin:0}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:21px;box-shadow:0 5px 18px #18365308}.card h3{margin:8px 0 5px;color:var(--navy);font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}.ico{width:42px;height:42px;border-radius:12px;background:#e8f4fb;display:grid;place-items:center;font-size:21px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:22px}.panel h3{margin-top:0;color:var(--navy)}ul,ol{padding-left:21px}li{margin:7px 0}.pill{display:inline-block;background:#e8f4fb;color:#1d649c;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700;margin:3px}
-table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px}th{background:#eaf2f8;color:var(--navy)}tr:last-child td{border-bottom:0}
-.flow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}.step{flex:1;min-width:145px;background:white;border:1px solid var(--line);border-radius:13px;padding:15px;text-align:center}.step b{display:block;color:var(--blue);font-size:13px}.arrow{align-self:center;color:var(--blue);font-size:22px}
-.note{border-left:4px solid var(--orange);background:#fff8ee;padding:13px 16px;border-radius:8px;color:#74512b;font-size:14px}
-footer{background:var(--navy);color:#d1e0ed;padding:28px 22px;text-align:center}footer strong{color:white}
-@media(max-width:800px){.hero{grid-template-columns:1fr;padding:32px}.hero-art{min-height:180px}.cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}nav{gap:2px}}
-@media(max-width:520px){.cards{grid-template-columns:1fr}.hero{padding:25px}.hero-art{display:none}main{padding:22px 15px 50px}nav a{font-size:12px;padding:7px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c1b2c">
+  <title>Temperature Control Trainer | Portal Praktikum</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Inter & JetBrains Mono (for LCD & Panel labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: '#0c1b2c',
+            slatepanel: '#162d45',
+            labbg: '#f2f6fa',
+            heater: {
+              DEFAULT: '#e04f3e',
+              soft: '#fff0ed',
+              border: '#f7c5be'
+            },
+            fan: {
+              DEFAULT: '#0ea5e9',
+              soft: '#e0f2fe',
+              border: '#bae6fd'
+            },
+            status: {
+              DEFAULT: '#eab308',
+              soft: '#fef9c3',
+              border: '#fde047'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom LCD Backlight Effect */
+    .lcd-screen {
+      background: linear-gradient(135deg, #0b3a4a 0%, #0e5a72 100%);
+      box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.12);
+      border: 4px solid #1e293b;
+      text-shadow: 0 0 8px rgba(125, 249, 255, 0.55);
+    }
+
+    /* LED Glow Effects matching physical sticker indicators */
+    .led-bulb {
+      transition: all 0.25s ease;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+    }
+    .led-heater-on {
+      background: radial-gradient(circle at 35% 35%, #ff9b8f, #e04f3e 60%, #991b1b);
+      box-shadow: 0 0 14px rgba(224, 79, 62, 0.85), 0 0 26px rgba(224, 79, 62, 0.45), inset 0 1px 2px rgba(255,255,255,0.6);
+    }
+    .led-fan-on {
+      background: radial-gradient(circle at 35% 35%, #bae6fd, #0ea5e9 60%, #0369a1);
+      box-shadow: 0 0 14px rgba(14, 165, 233, 0.85), 0 0 26px rgba(14, 165, 233, 0.45), inset 0 1px 2px rgba(255,255,255,0.6);
+    }
+    .led-status-on {
+      background: radial-gradient(circle at 35% 35%, #fef08a, #eab308 60%, #a16207);
+      box-shadow: 0 0 14px rgba(234, 179, 8, 0.85), 0 0 24px rgba(234, 179, 8, 0.4), inset 0 1px 2px rgba(255,255,255,0.6);
+    }
+    .led-off {
+      background: radial-gradient(circle at 35% 35%, #475569, #1e293b 70%);
+    }
+
+    /* Sticker Panel Label Styling */
+    .sticker-badge {
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 800;
+      border-width: 1.5px;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"].lab-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      outline: none;
+    }
+    input[type="range"].lab-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0c1b2c;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(12, 27, 44, 0.35);
+      cursor: pointer;
+    }
+    input[type="range"].lab-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0c1b2c;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(12, 27, 44, 0.35);
+      cursor: pointer;
+    }
+
+    /* Rotary Knob Visual */
+    .knob-dial {
+      background: radial-gradient(circle at 30% 30%, #334155, #0f172a 70%);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.2);
+      transition: transform 0.15s ease-out;
+    }
+  </style>
 </head>
-<body>
-<header><div class="nav"><div class="brand">TEMPERATURE CONTROL TRAINER<small>Portal Praktikum · Teknik Elektro</small></div>
-<nav><a href="#beranda">Beranda</a><a href="#panduan">Panduan</a><a href="#komponen">Komponen</a><a href="#wiring">Wiring</a><a href="#prinsip">Prinsip Kerja</a><a href="#tim">Tim</a></nav></div></header>
-<main>
-<section class="hero" id="beranda"><div><div class="eyebrow">Arduino Uno Based Learning Trainer</div><h1>Temperature<br>Control Trainer</h1><p>Media pembelajaran sistem kendali suhu berbasis Arduino Uno. Pengguna dapat mengatur setpoint, membaca suhu, serta mempelajari kerja heater dan fan secara otomatis.</p><a class="btn" href="#panduan">Mulai Panduan</a><a class="btn alt" href="#komponen">Lihat Komponen</a></div><div class="hero-art"><div class="thermo"></div></div></section>
+<body class="bg-labbg text-slate-800 antialiased selection:bg-sky-200 selection:text-navy">
 
-<section class="section"><div class="section-head"><div class="eyebrow">Overview</div><h2>Tentang Trainer</h2><p class="lead">Sistem kendali suhu sederhana dengan metode umpan balik (closed-loop control).</p></div>
-<div class="cards">
-<div class="card"><div class="ico">🌡️</div><h3>Monitoring Suhu</h3><p>Sensor DS18B20 membaca temperatur ruang trainer dan mengirimkan data ke Arduino Uno.</p></div>
-<div class="card"><div class="ico">🎛️</div><h3>Pengaturan Setpoint</h3><p>Potensiometer 100K digunakan untuk mengatur target suhu pada rentang sekitar 20–47 °C.</p></div>
-<div class="card"><div class="ico">♨️</div><h3>Kendali Otomatis</h3><p>Arduino mengatur heater 12V dan fan 12V melalui modul relay berdasarkan suhu aktual.</p></div>
-</div></section>
+  <!-- 1. HEADER STICKY -->
+  <header class="sticky top-0 z-50 bg-navy/95 backdrop-blur-md text-white shadow-lg border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <a href="#beranda" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-md shrink-0">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-extrabold tracking-wide text-sm sm:text-base leading-tight group-hover:text-sky-300 transition">
+              TEMPERATURE CONTROL TRAINER
+            </div>
+            <div class="text-[11px] font-medium uppercase tracking-[0.14em] text-slate-300">
+              Portal Praktikum · Teknik Elektro
+            </div>
+          </div>
+        </a>
 
-<section class="section" id="panduan"><div class="section-head"><div class="eyebrow">User guide</div><h2>Panduan Operasional</h2><p class="lead">Urutan dasar penggunaan alat saat praktikum.</p></div>
-<div class="two"><div class="panel"><h3>Langkah Pengoperasian</h3><ol><li>Pastikan seluruh kabel sensor, LCD, relay, heater, dan fan terpasang dengan benar.</li><li>Pastikan sumber daya Arduino dan rangkaian beban 12V tersedia sesuai spesifikasi.</li><li>Nyalakan trainer dan tunggu pembacaan sensor muncul pada LCD.</li><li>Putar potensiometer untuk menentukan setpoint suhu.</li><li>Amati perubahan suhu serta indikator kerja heater dan fan.</li><li>Matikan catu daya setelah praktikum selesai.</li></ol></div>
-<div class="panel"><h3>Hal yang Perlu Diperhatikan</h3><ul><li>Jangan menyentuh elemen heater ketika sedang beroperasi.</li><li>Pastikan polaritas catu daya DC benar.</li><li>Pastikan ground rangkaian kontrol dan driver sesuai rancangan.</li><li>Jangan menghubungkan beban 12V langsung ke pin Arduino.</li><li>Periksa kembali kondisi kabel sebelum menyalakan trainer.</li></ul></div></div></section>
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-medium">
+          <a href="#beranda" class="px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white transition">Beranda</a>
+          <a href="#simulasi" class="px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white transition">Simulasi Panel</a>
+          <a href="#panduan" class="px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white transition">Panduan</a>
+          <a href="#komponen" class="px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white transition">Komponen</a>
+          <a href="#wiring" class="px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white transition">Wiring</a>
+          <a href="#prinsip" class="px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white transition">Prinsip Kerja</a>
+          <a href="#tim" class="px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white transition">Tim</a>
+        </nav>
 
-<section class="section" id="komponen"><div class="section-head"><div class="eyebrow">Hardware</div><h2>Komponen Utama</h2><p class="lead">Komponen penyusun sistem Temperature Control Trainer.</p></div>
-<div class="cards">
-<div class="card"><div class="ico">🧠</div><h3>Arduino Uno</h3><p>Kontroler utama untuk membaca sensor dan mengendalikan output.</p></div>
-<div class="card"><div class="ico">🌡️</div><h3>Sensor DS18B20</h3><p>Sensor digital untuk mengukur temperatur pada ruang trainer.</p></div>
-<div class="card"><div class="ico">🎚️</div><h3>Potensiometer 100K</h3><p>Input analog untuk mengatur setpoint suhu.</p></div>
-<div class="card"><div class="ico">♨️</div><h3>PTC Heater 12V</h3><p>Elemen pemanas untuk menaikkan temperatur ruang.</p></div>
-<div class="card"><div class="ico">🌀</div><h3>Fan DC 12V</h3><p>Kipas untuk membantu menurunkan temperatur ruang.</p></div>
-<div class="card"><div class="ico">🔌</div><h3>Relay 2 Channel</h3><p>Sakelar elektrik untuk mengendalikan heater dan fan.</p></div>
-<div class="card"><div class="ico">📟</div><h3>LCD I2C 16×2</h3><p>Menampilkan suhu aktual dan nilai setpoint.</p></div>
-<div class="card"><div class="ico">💡</div><h3>LED Indikator</h3><p>Memberikan indikasi status kerja sistem sesuai program.</p></div>
-<div class="card"><div class="ico">🔋</div><h3>Power Supply DC</h3><p>Menyuplai kebutuhan tegangan kontrol dan beban 12V.</p></div>
-</div></section>
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" type="button" aria-label="Buka Menu" class="lg:hidden p-2 rounded-lg text-slate-200 hover:bg-white/10 focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
 
-<section class="section" id="wiring"><div class="section-head"><div class="eyebrow">Electrical connection</div><h2>Wiring & Koneksi</h2><p class="lead">Tabel berikut adalah contoh pemetaan pin awal. Cocokkan dengan wiring dan sketch final sebelum perakitan.</p></div>
-<div class="panel"><table><thead><tr><th>Komponen</th><th>Koneksi Arduino Uno</th><th>Keterangan</th></tr></thead><tbody>
-<tr><td>DS18B20 DATA</td><td>Digital D2</td><td>Gunakan resistor pull-up 4,7 kΩ antara DATA dan 5V.</td></tr>
-<tr><td>Relay Heater IN</td><td>Digital D7</td><td>Melalui modul relay.</td></tr>
-<tr><td>Relay Fan IN</td><td>Digital D8</td><td>Melalui modul relay.</td></tr>
-<tr><td>Potensiometer (wiper)</td><td>Analog A0</td><td>Ujung potensiometer ke 5V dan GND.</td></tr>
-<tr><td>LCD SDA</td><td>A4</td><td>Antarmuka I2C.</td></tr>
-<tr><td>LCD SCL</td><td>A5</td><td>Antarmuka I2C.</td></tr>
-<tr><td>LED indikator</td><td>Pin digital sesuai sketch</td><td>Gunakan resistor pembatas arus.</td></tr>
-</tbody></table></div>
-<p class="note">Catatan: pemetaan pin di atas merupakan template awal, bukan verifikasi rangkaian fisik. Pastikan nomor pin, alamat LCD, logika relay aktif LOW/HIGH, dan kebutuhan catu daya sama dengan program serta wiring final alat.</p></section>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-slatepanel border-t border-white/10 px-4 py-3 space-y-1 text-sm">
+      <a href="#beranda" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10">Beranda</a>
+      <a href="#simulasi" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10">Simulasi Panel</a>
+      <a href="#panduan" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10">Panduan</a>
+      <a href="#komponen" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10">Komponen</a>
+      <a href="#wiring" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10">Wiring</a>
+      <a href="#prinsip" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10">Prinsip Kerja</a>
+      <a href="#tim" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10">Tim</a>
+    </div>
+  </header>
 
-<section class="section" id="prinsip"><div class="section-head"><div class="eyebrow">System operation</div><h2>Prinsip Kerja Sistem</h2><p class="lead">Sistem bekerja dengan membandingkan suhu aktual terhadap setpoint yang dipilih pengguna.</p></div>
-<div class="flow"><div class="step"><b>01 · INPUT</b>Potensiometer mengatur setpoint</div><div class="arrow">→</div><div class="step"><b>02 · SENSOR</b>DS18B20 membaca suhu aktual</div><div class="arrow">→</div><div class="step"><b>03 · CONTROLLER</b>Arduino membandingkan suhu dan setpoint</div><div class="arrow">→</div><div class="step"><b>04 · OUTPUT</b>Relay mengendalikan heater / fan</div></div>
-<div class="two" style="margin-top:18px"><div class="panel"><h3>Saat suhu di bawah setpoint</h3><span class="pill">Heater ON</span><span class="pill">Fan OFF</span><p class="lead">Heater bekerja untuk menaikkan temperatur.</p></div><div class="panel"><h3>Saat suhu di atas setpoint</h3><span class="pill">Heater OFF</span><span class="pill">Fan ON</span><p class="lead">Fan bekerja untuk membantu menurunkan temperatur.</p></div></div>
-<div class="panel" style="margin-top:18px"><h3>Parameter Kendali</h3><table><tbody><tr><td>Setpoint</td><td>Rentang pengaturan sekitar 20–47 °C</td></tr><tr><td>Metode kendali</td><td>On-Off dengan hysteresis</td></tr><tr><td>Hysteresis</td><td>2 °C (sesuai pengaturan program)</td></tr><tr><td>Aktuator</td><td>PTC Heater 12V dan Fan DC 12V</td></tr></tbody></table></div></section>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-16 sm:space-y-20">
 
-<section class="section" id="tim"><div class="section-head"><div class="eyebrow">Project profile</div><h2>Informasi Tim Pembuat</h2><p class="lead">Identitas proyek akademik.</p></div>
-<div class="panel"><h3>Temperature Control Trainer</h3><p><strong>Program Studi:</strong> Teknik Elektro</p><p><strong>Institusi:</strong> Universitas Pamulang</p><p><strong>Mata Kuliah:</strong> Sensor dan Aktuator</p><p><strong>Nama anggota:</strong> [Isi nama anggota kelompok]</p><p><strong>Dosen pengampu:</strong> [Isi nama dosen]</p><p><strong>Tahun:</strong> 2026</p></div></section>
-</main>
-<footer><strong>Temperature Control Trainer Portal</strong><br>Teknik Elektro · Universitas Pamulang<br><small>Media informasi dan panduan praktikum</small></footer>
-</body></html>
+    <!-- 2. HERO SECTION -->
+    <section id="beranda" class="scroll-mt-24 bg-gradient-to-br from-navy via-slatepanel to-[#1b3a57] text-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl overflow-hidden relative">
+      <!-- Subtle grid background -->
+      <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#7dd3fc 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+      <div class="relative grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Hero Text -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-sky-300 text-xs font-bold uppercase tracking-widest">
+            <span class="w-2 h-2 rounded-full bg-status animate-pulse"></span>
+            Arduino Uno Based Learning Trainer
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Temperature<br>Control Trainer
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Media praktikum sistem kendali suhu <span class="text-white font-semibold">closed-loop</span> berbasis Arduino Uno. Selaras dengan panel stiker fisik mini-trainer untuk memantau suhu aktual, mengatur <span class="text-white font-semibold">Set Point (20–40 °C)</span>, dan mengamati indikator <span class="text-red-300 font-semibold">Heater ON</span>, <span class="text-sky-300 font-semibold">Fan ON</span>, serta <span class="text-yellow-300 font-semibold">Status</span> secara otomatis.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#simulasi" class="inline-flex items-center gap-2 bg-white text-navy font-bold px-5 py-3 rounded-xl shadow hover:bg-sky-50 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+              </svg>
+              Coba Simulasi Panel
+            </a>
+            <a href="#panduan" class="inline-flex items-center gap-2 bg-white/10 text-white border border-white/25 font-semibold px-5 py-3 rounded-xl hover:bg-white/20 transition">
+              Mulai Panduan
+            </a>
+          </div>
+        </div>
+
+        <!-- Mini Panel Trainer CSS Preview -->
+        <div class="lg:col-span-5">
+          <div class="bg-[#0f172a] border-2 border-slate-600/80 rounded-2xl p-5 shadow-2xl max-w-sm mx-auto">
+            <!-- Top Sticker Header -->
+            <div class="text-center border-b border-slate-700 pb-3 mb-4">
+              <div class="text-[11px] font-mono tracking-[0.2em] text-sky-400 uppercase font-bold">Mini-Trainer Panel</div>
+              <div class="text-sm font-extrabold tracking-wider text-white uppercase mt-0.5">Temperature Control Trainer</div>
+            </div>
+
+            <!-- Virtual LCD 16x2 -->
+            <div class="lcd-screen rounded-xl px-4 py-3 font-mono text-cyan-200 text-sm sm:text-base tracking-wider mb-5">
+              <div class="flex justify-between">
+                <span>SUHU :</span>
+                <span id="heroLcdTemp" class="font-bold">28.0 C</span>
+              </div>
+              <div class="flex justify-between mt-1">
+                <span>SET  :</span>
+                <span id="heroLcdSet" class="font-bold">30.0 C</span>
+              </div>
+            </div>
+
+            <!-- 3 Sticker Indicator LEDs -->
+            <div class="grid grid-cols-3 gap-2 text-center mb-5">
+              <div class="bg-slate-800/80 border border-slate-700 rounded-xl py-2.5 px-1 flex flex-col items-center gap-1.5">
+                <div id="heroLedHeater" class="w-6 h-6 rounded-full led-bulb led-heater-on"></div>
+                <span class="sticker-badge text-[10px] px-1.5 py-0.5 rounded bg-heater-soft text-heater border-heater-border">Heater ON</span>
+              </div>
+              <div class="bg-slate-800/80 border border-slate-700 rounded-xl py-2.5 px-1 flex flex-col items-center gap-1.5">
+                <div id="heroLedFan" class="w-6 h-6 rounded-full led-bulb led-off"></div>
+                <span class="sticker-badge text-[10px] px-1.5 py-0.5 rounded bg-fan-soft text-fan border-fan-border">Fan ON</span>
+              </div>
+              <div class="bg-slate-800/80 border border-slate-700 rounded-xl py-2.5 px-1 flex flex-col items-center gap-1.5">
+                <div id="heroLedStatus" class="w-6 h-6 rounded-full led-bulb led-status-on"></div>
+                <span class="sticker-badge text-[10px] px-1.5 py-0.5 rounded bg-status-soft text-amber-700 border-status-border">Status</span>
+              </div>
+            </div>
+
+            <!-- Knob Set Point Visual -->
+            <div class="flex items-center justify-between bg-slate-800/60 border border-slate-700 rounded-xl p-3">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Knob Set Point</div>
+                <div class="text-xs font-mono text-sky-300 font-bold">(20–40 °C)</div>
+              </div>
+              <div id="heroKnobVisual" class="w-12 h-12 rounded-full knob-dial relative flex items-center justify-center border border-slate-500">
+                <div class="w-1 h-4 bg-white rounded-full absolute top-1.5"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECTION INTERAKTIF: SIMULASI PANEL KONTROL -->
+    <section id="simulasi" class="scroll-mt-24">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-[0.18em] text-fan">Interactive Lab Simulator</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Simulasi Panel Kontrol</h2>
+        <p class="text-slate-600 mt-1">Geser kontrol di bawah ini untuk mencoba cara kerja stiker indikator dan LCD 16×2 menggunakan logika <span class="font-semibold text-navy">hysteresis 2 °C</span> (deadband ±1 °C di sekitar setpoint).</p>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="grid lg:grid-cols-12">
+          <!-- Controls Side -->
+          <div class="lg:col-span-6 p-6 sm:p-8 space-y-6 border-b lg:border-b-0 lg:border-r border-slate-200">
+            <!-- Set Point Control -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <label for="setpointSlider" class="font-bold text-navy flex items-center gap-2">
+                  <span>Knob Set Point</span>
+                  <span class="text-xs font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full border border-slate-200">20–40 °C</span>
+                </label>
+                <span id="setpointValue" class="font-mono font-bold text-lg text-navy bg-sky-50 border border-sky-200 px-3 py-0.5 rounded-lg">30.0 °C</span>
+              </div>
+              <input id="setpointSlider" type="range" min="20" max="40" step="0.5" value="30" class="w-full lab-slider">
+              <div class="flex justify-between text-[11px] font-mono text-slate-500">
+                <span>20 °C</span>
+                <span>25 °C</span>
+                <span>30 °C</span>
+                <span>35 °C</span>
+                <span>40 °C</span>
+              </div>
+            </div>
+
+            <!-- Actual Temperature Control -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <label for="actualTempSlider" class="font-bold text-navy flex items-center gap-2">
+                  <span>Simulasi Suhu Aktual</span>
+                  <span class="text-xs font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full border border-slate-200">DS18B20</span>
+                </label>
+                <span id="actualTempValue" class="font-mono font-bold text-lg text-navy bg-slate-100 border border-slate-200 px-3 py-0.5 rounded-lg">28.0 °C</span>
+              </div>
+              <input id="actualTempSlider" type="range" min="15" max="48" step="0.5" value="28" class="w-full lab-slider">
+              <div class="flex justify-between text-[11px] font-mono text-slate-500">
+                <span>15 °C</span>
+                <span>25 °C</span>
+                <span>35 °C</span>
+                <span>48 °C</span>
+              </div>
+            </div>
+
+            <!-- Quick Preset Buttons -->
+            <div class="pt-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Uji Skenario Cepat</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="applyPreset(25, 32)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-heater-soft text-heater border border-heater-border hover:bg-red-100 transition">
+                  Dingin (Heater ON)
+                </button>
+                <button type="button" onclick="applyPreset(30, 30)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-status-soft text-amber-700 border border-status-border hover:bg-yellow-200 transition">
+                  Stabil (Deadband)
+                </button>
+                <button type="button" onclick="applyPreset(36, 30)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-fan-soft text-fan border border-fan-border hover:bg-sky-200 transition">
+                  Panas (Fan ON)
+                </button>
+              </div>
+            </div>
+
+            <!-- Hysteresis Logic Info -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm space-y-1">
+              <div class="font-bold text-navy flex items-center gap-2">
+                <svg class="w-4 h-4 text-fan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                Rentang Kendali Saat Ini (Hysteresis 2 °C)
+              </div>
+              <p id="hysteresisExplain" class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                Heater aktif jika suhu &le; <strong>29.0 °C</strong>. Fan aktif jika suhu &ge; <strong>31.0 °C</strong>. Di antara <strong>29.0–31.0 °C</strong>, sistem berada pada area stabil (<em>deadband</em>).
+              </p>
+            </div>
+          </div>
+
+          <!-- Virtual Physical Panel Side -->
+          <div class="lg:col-span-6 bg-[#0e1e30] p-6 sm:p-8 flex flex-col justify-between text-white">
+            <div>
+              <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-5">
+                <div>
+                  <div class="text-[11px] font-mono text-sky-400 uppercase tracking-widest">Virtual Mini-Trainer</div>
+                  <div class="font-extrabold text-base tracking-wide uppercase">Temperature Control Trainer</div>
+                </div>
+                <span id="simModeBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-heater text-white">
+                  Heating
+                </span>
+              </div>
+
+              <!-- Virtual LCD 16x2 -->
+              <div class="lcd-screen rounded-xl px-5 py-4 font-mono text-cyan-200 mb-6">
+                <div class="flex justify-between text-base sm:text-lg tracking-wider">
+                  <span id="lcdLine1">T:28.0C SP:30.0C</span>
+                </div>
+                <div class="flex justify-between text-sm sm:text-base tracking-wider mt-1.5 text-cyan-100">
+                  <span id="lcdLine2">HTR:ON  FAN:OFF </span>
+                </div>
+              </div>
+
+              <!-- Indicator Cards matching Physical Stickers -->
+              <div class="grid grid-cols-3 gap-3 text-center">
+                <!-- Heater ON -->
+                <div id="simCardHeater" class="rounded-xl p-3.5 border border-heater/60 bg-heater/15 transition-all">
+                  <div id="simLedHeater" class="w-8 h-8 mx-auto rounded-full led-bulb led-heater-on mb-2"></div>
+                  <div class="sticker-badge text-xs px-2 py-0.5 rounded bg-heater-soft text-heater border-heater-border inline-block">
+                    Heater ON
+                  </div>
+                  <div id="simStateHeater" class="text-[11px] font-mono text-red-200 mt-1 font-bold">AKTIF</div>
+                </div>
+
+                <!-- Fan ON -->
+                <div id="simCardFan" class="rounded-xl p-3.5 border border-slate-700 bg-slate-800/60 transition-all">
+                  <div id="simLedFan" class="w-8 h-8 mx-auto rounded-full led-bulb led-off mb-2"></div>
+                  <div class="sticker-badge text-xs px-2 py-0.5 rounded bg-fan-soft text-fan border-fan-border inline-block">
+                    Fan ON
+                  </div>
+                  <div id="simStateFan" class="text-[11px] font-mono text-slate-400 mt-1 font-bold">MATI</div>
+                </div>
+
+                <!-- Status -->
+                <div id="simCardStatus" class="rounded-xl p-3.5 border border-status/60 bg-status/15 transition-all">
+                  <div id="simLedStatus" class="w-8 h-8 mx-auto rounded-full led-bulb led-status-on mb-2"></div>
+                  <div class="sticker-badge text-xs px-2 py-0.5 rounded bg-status-soft text-amber-700 border-status-border inline-block">
+                    Status
+                  </div>
+                  <div id="simStateStatus" class="text-[11px] font-mono text-yellow-200 mt-1 font-bold">SIAGA</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rotary Knob Mirror -->
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-300">Posisi Knob Set Point</div>
+                <div class="text-xs font-mono text-sky-300">Putaran Potensiometer 100K (20–40 °C)</div>
+              </div>
+              <div id="simKnobVisual" class="w-14 h-14 rounded-full knob-dial relative flex items-center justify-center border-2 border-slate-500">
+                <div class="w-1.5 h-4 bg-sky-300 rounded-full absolute top-1.5"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TENTANG TRAINER -->
+    <section class="scroll-mt-24">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-[0.18em] text-fan">Overview</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Tentang Trainer</h2>
+        <p class="text-slate-600 mt-1">Sistem kendali suhu sederhana dengan metode umpan balik (<span class="font-semibold">closed-loop control</span>).</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-2xl mb-4">🌡️</div>
+          <h3 class="font-bold text-lg text-navy mb-1.5">Monitoring Suhu</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Sensor digital DS18B20 membaca temperatur ruang trainer secara akurat dan mengirimkan data ke Arduino Uno.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-2xl mb-4">🎛️</div>
+          <h3 class="font-bold text-lg text-navy mb-1.5">Pengaturan Setpoint 20–40 °C</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Potensiometer 100K yang dilengkapi stiker <span class="font-semibold">Knob Set Point (20–40 °C)</span> digunakan untuk menentukan target suhu.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-xl bg-red-50 border border-red-100 flex items-center justify-center text-2xl mb-4">♨️</div>
+          <h3 class="font-bold text-lg text-navy mb-1.5">Kendali Otomatis</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Arduino mengendalikan PTC Heater 12V dan Fan DC 12V melalui modul relay 2 channel berdasarkan perbandingan suhu.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PANDUAN OPERASIONAL -->
+    <section id="panduan" class="scroll-mt-24">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-[0.18em] text-fan">User Guide</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Panduan Operasional</h2>
+        <p class="text-slate-600 mt-1">Urutan standar penggunaan mini-trainer saat kegiatan praktikum.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <h3 class="font-bold text-lg text-navy mb-4 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-fan"></span>
+            Langkah Pengoperasian
+          </h3>
+          <ol class="space-y-3 text-sm text-slate-700 list-decimal list-inside marker:font-bold marker:text-navy">
+            <li>Pastikan seluruh kabel sensor DS18B20, LCD I2C, relay, heater, fan, dan LED indikator terpasang dengan benar.</li>
+            <li>Pastikan sumber daya Arduino Uno dan catu daya beban 12V tersedia sesuai spesifikasi.</li>
+            <li>Nyalakan trainer dan tunggu pembacaan suhu aktual muncul pada layar LCD 16×2.</li>
+            <li>Putar <span class="font-semibold">Knob Set Point (20–40 °C)</span> untuk menentukan target suhu yang diinginkan.</li>
+            <li>Amati perubahan suhu aktual serta nyala lampu indikator <span class="font-semibold text-heater">Heater ON</span>, <span class="font-semibold text-fan">Fan ON</span>, dan <span class="font-semibold text-amber-600">Status</span>.</li>
+            <li>Matikan catu daya setelah seluruh rangkaian praktikum selesai.</li>
+          </ol>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <h3 class="font-bold text-lg text-navy mb-4 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-heater"></span>
+            Hal yang Perlu Diperhatikan
+          </h3>
+          <ul class="space-y-3 text-sm text-slate-700 list-disc list-inside marker:text-heater">
+            <li>Jangan menyentuh elemen <span class="font-semibold">PTC Heater</span> secara langsung ketika sedang beroperasi.</li>
+            <li>Pastikan polaritas catu daya DC (+ dan −) sudah benar sebelum menyalakan alat.</li>
+            <li>Pastikan jalur ground (GND) rangkaian kontrol dan driver terhubung sesuai rancangan.</li>
+            <li>Jangan menghubungkan beban 12V (heater atau fan) secara langsung ke pin Arduino Uno.</li>
+            <li>Periksa kembali kekencangan kabel dan kondisi fisik trainer sebelum memulai pengujian.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KOMPONEN UTAMA -->
+    <section id="komponen" class="scroll-mt-24">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-[0.18em] text-fan">Hardware</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Komponen Utama</h2>
+        <p class="text-slate-600 mt-1">Daftar perangkat keras penyusun sistem Temperature Control Trainer.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 flex items-start gap-4 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-xl shrink-0">🧠</div>
+          <div><h3 class="font-bold text-navy">Arduino Uno</h3><p class="text-slate-600 text-sm">Kontroler utama untuk membaca sensor dan mengatur output relay.</p></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 flex items-start gap-4 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-sky-50 flex items-center justify-center text-xl shrink-0">🌡️</div>
+          <div><h3 class="font-bold text-navy">Sensor DS18B20</h3><p class="text-slate-600 text-sm">Sensor digital 1-Wire untuk mengukur temperatur ruang trainer.</p></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 flex items-start gap-4 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-amber-50 flex items-center justify-center text-xl shrink-0">🎚️</div>
+          <div><h3 class="font-bold text-navy">Potensiometer 100K</h3><p class="text-slate-600 text-sm">Input analog untuk mengatur setpoint suhu 20–40 °C.</p></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 flex items-start gap-4 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-heater-soft flex items-center justify-center text-xl shrink-0">♨️</div>
+          <div><h3 class="font-bold text-navy">PTC Heater 12V</h3><p class="text-slate-600 text-sm">Elemen pemanas utama untuk menaikkan suhu di dalam ruang.</p></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 flex items-start gap-4 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-fan-soft flex items-center justify-center text-xl shrink-0">🌀</div>
+          <div><h3 class="font-bold text-navy">Fan DC 12V</h3><p class="text-slate-600 text-sm">Kipas pendingin untuk membantu menurunkan suhu ruang.</p></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 flex items-start gap-4 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-xl shrink-0">🔌</div>
+          <div><h3 class="font-bold text-navy">Relay 2 Channel</h3><p class="text-slate-600 text-sm">Sakelar elektrik untuk mengisolasi dan mengendalikan heater serta fan.</p></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 flex items-start gap-4 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-cyan-50 flex items-center justify-center text-xl shrink-0">📟</div>
+          <div><h3 class="font-bold text-navy">LCD I2C 16×2</h3><p class="text-slate-600 text-sm">Menampilkan nilai suhu aktual dan target setpoint secara real-time.</p></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 flex items-start gap-4 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-status-soft flex items-center justify-center text-xl shrink-0">💡</div>
+          <div><h3 class="font-bold text-navy">LED Indikator</h3><p class="text-slate-600 text-sm">Lampu indikator fisik: Merah (Heater), Biru (Fan), Kuning (Status).</p></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 flex items-start gap-4 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 flex items-center justify-center text-xl shrink-0">🔋</div>
+          <div><h3 class="font-bold text-navy">Power Supply DC</h3><p class="text-slate-600 text-sm">Menyuplai tegangan untuk rangkaian kontrol dan beban 12V.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. WIRING & KONEKSI -->
+    <section id="wiring" class="scroll-mt-24">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-[0.18em] text-fan">Electrical Connection</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Wiring & Koneksi</h2>
+        <p class="text-slate-600 mt-1">Pemetaan koneksi pin antara Arduino Uno dan komponen pada mini-trainer.</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-navy text-xs uppercase tracking-wider border-b border-slate-200">
+                <th class="px-5 py-3.5 font-bold">Komponen</th>
+                <th class="px-5 py-3.5 font-bold">Pin Arduino Uno</th>
+                <th class="px-5 py-3.5 font-bold">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-sm">
+              <tr class="hover:bg-slate-50">
+                <td class="px-5 py-3.5 font-semibold text-navy">Sensor DS18B20 (DATA)</td>
+                <td class="px-5 py-3.5 font-mono text-sky-700 font-bold">D2</td>
+                <td class="px-5 py-3.5 text-slate-600">Gunakan resistor pull-up 4,7 kΩ antara jalur DATA dan 5V.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-5 py-3.5 font-semibold text-navy">Relay Channel 1 (Heater)</td>
+                <td class="px-5 py-3.5 font-mono text-heater font-bold">D7</td>
+                <td class="px-5 py-3.5 text-slate-600">Mengendalikan beban PTC Heater 12V melalui modul relay.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-5 py-3.5 font-semibold text-navy">Relay Channel 2 (Fan)</td>
+                <td class="px-5 py-3.5 font-mono text-fan font-bold">D8</td>
+                <td class="px-5 py-3.5 text-slate-600">Mengendalikan beban Fan DC 12V melalui modul relay.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-5 py-3.5 font-semibold text-navy">Potensiometer 100K (Wiper)</td>
+                <td class="px-5 py-3.5 font-mono text-sky-700 font-bold">A0</td>
+                <td class="px-5 py-3.5 text-slate-600">Kaki ujung potensiometer dihubungkan ke 5V dan GND.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-5 py-3.5 font-semibold text-navy">LCD I2C 16×2 (SDA / SCL)</td>
+                <td class="px-5 py-3.5 font-mono text-sky-700 font-bold">A4 / A5</td>
+                <td class="px-5 py-3.5 text-slate-600">Komunikasi antarmuka I2C (A4 = SDA, A5 = SCL).</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-5 py-3.5 font-semibold text-navy">LED Status (Kuning)</td>
+                <td class="px-5 py-3.5 font-mono text-amber-600 font-bold">D11</td>
+                <td class="px-5 py-3.5 text-slate-600">Indikator status sistem (gunakan resistor pembatas arus).</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-5 py-3.5 font-semibold text-navy">LED Merah & LED Biru</td>
+                <td class="px-5 py-3.5 font-mono text-slate-700 font-bold">Paralel Beban / Relay</td>
+                <td class="px-5 py-3.5 text-slate-600">Terpasang paralel pada jalur beban/relay Heater (Merah) dan Fan (Biru) dengan resistor pembatas yang sesuai.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="mt-4 bg-status-soft border-l-4 border-status rounded-r-xl p-4 text-sm text-amber-900">
+        <strong>Catatan Penting:</strong> Pemetaan pin di atas disesuaikan dengan rancangan mini-trainer. Selalu pastikan alamat I2C LCD (umumnya <code class="font-mono bg-white/70 px-1 rounded">0x27</code> atau <code class="font-mono bg-white/70 px-1 rounded">0x3F</code>), logika modul relay (<em>Active LOW</em> / <em>Active HIGH</em>), dan kebutuhan arus catu daya cocok dengan sketch program final sebelum melakukan penyalaan.
+      </div>
+    </section>
+
+    <!-- 8. PRINSIP KERJA SISTEM -->
+    <section id="prinsip" class="scroll-mt-24 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.18em] text-fan">System Operation</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Prinsip Kerja Sistem</h2>
+        <p class="text-slate-600 mt-1">Alur kendali suhu otomatis dengan membandingkan suhu aktual terhadap nilai setpoint.</p>
+      </div>
+
+      <!-- Flow Diagram -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 text-center shadow-sm relative">
+          <div class="text-xs font-bold font-mono text-fan uppercase tracking-wider">01 · INPUT</div>
+          <div class="font-bold text-navy mt-1">Knob Set Point</div>
+          <div class="text-xs text-slate-500 mt-1">Potensiometer mengatur target (20–40 °C)</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 text-center shadow-sm">
+          <div class="text-xs font-bold font-mono text-fan uppercase tracking-wider">02 · SENSOR</div>
+          <div class="font-bold text-navy mt-1">Sensor DS18B20</div>
+          <div class="text-xs text-slate-500 mt-1">Membaca suhu aktual ruang trainer</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 text-center shadow-sm">
+          <div class="text-xs font-bold font-mono text-fan uppercase tracking-wider">03 · CONTROLLER</div>
+          <div class="font-bold text-navy mt-1">Arduino Uno</div>
+          <div class="text-xs text-slate-500 mt-1">Membandingkan suhu aktual & setpoint</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 text-center shadow-sm">
+          <div class="text-xs font-bold font-mono text-fan uppercase tracking-wider">04 · OUTPUT</div>
+          <div class="font-bold text-navy mt-1">Relay & Aktuator</div>
+          <div class="text-xs text-slate-500 mt-1">Mengatur Heater ON atau Fan ON</div>
+        </div>
+      </div>
+
+      <!-- Conditions -->
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="bg-white border border-heater-border rounded-2xl p-6 shadow-sm">
+          <h3 class="font-bold text-lg text-navy mb-2">Saat Suhu di Bawah Setpoint</h3>
+          <div class="flex gap-2 mb-3">
+            <span class="sticker-badge text-xs px-2.5 py-1 rounded-full bg-heater text-white border-heater">Heater ON</span>
+            <span class="sticker-badge text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 border-slate-200">Fan OFF</span>
+          </div>
+          <p class="text-sm text-slate-600">PTC Heater 12V bekerja untuk menaikkan temperatur ruang trainer hingga mencapai batas suhu target.</p>
+        </div>
+        <div class="bg-white border border-fan-border rounded-2xl p-6 shadow-sm">
+          <h3 class="font-bold text-lg text-navy mb-2">Saat Suhu di Atas Setpoint</h3>
+          <div class="flex gap-2 mb-3">
+            <span class="sticker-badge text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 border-slate-200">Heater OFF</span>
+            <span class="sticker-badge text-xs px-2.5 py-1 rounded-full bg-fan text-white border-fan">Fan ON</span>
+          </div>
+          <p class="text-sm text-slate-600">Fan DC 12V bekerja untuk membuang panas dan membantu menurunkan temperatur kembali ke area setpoint.</p>
+        </div>
+      </div>
+
+      <!-- Parameter Table -->
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 bg-slate-50 font-bold text-navy">Parameter Kendali</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="px-5 py-3 font-semibold text-navy w-1/3">Rentang Setpoint</td>
+                <td class="px-5 py-3 text-slate-700 font-mono font-bold">20–40 °C</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-semibold text-navy">Metode Kendali</td>
+                <td class="px-5 py-3 text-slate-700">On-Off dengan Hysteresis</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-semibold text-navy">Hysteresis</td>
+                <td class="px-5 py-3 text-slate-700 font-mono font-bold">2 °C</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-semibold text-navy">Aktuator</td>
+                <td class="px-5 py-3 text-slate-700">PTC Heater 12V dan Fan DC 12V</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. INFORMASI TIM PEMBUAT -->
+    <section id="tim" class="scroll-mt-24">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-[0.18em] text-fan">Project Profile</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Informasi Tim Pembuat</h2>
+        <p class="text-slate-600 mt-1">Identitas proyek akademik mini-trainer.</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="space-y-3 text-sm">
+            <div class="flex flex-col sm:flex-row sm:gap-2">
+              <span class="font-bold text-navy sm:w-40 shrink-0">Program Studi</span>
+              <span class="text-slate-700">Teknik Elektro</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:gap-2">
+              <span class="font-bold text-navy sm:w-40 shrink-0">Institusi</span>
+              <span class="text-slate-700">Universitas Pamulang</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:gap-2">
+              <span class="font-bold text-navy sm:w-40 shrink-0">Mata Kuliah</span>
+              <span class="text-slate-700">Sensor dan Aktuator</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:gap-2">
+              <span class="font-bold text-navy sm:w-40 shrink-0">Kelas / Kelompok</span>
+              <span class="text-slate-700 font-semibold">05TELE002 / Kelompok 5</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:gap-2">
+              <span class="font-bold text-navy sm:w-40 shrink-0">Dosen Pengampu</span>
+              <span class="text-slate-500 italic">[Isi nama dosen]</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:gap-2">
+              <span class="font-bold text-navy sm:w-40 shrink-0">Tahun</span>
+              <span class="text-slate-700">2026</span>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+            <div class="font-bold text-navy text-sm uppercase tracking-wider mb-3">Anggota Kelompok 5</div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-sm font-medium text-navy shadow-sm">Alfin Alfian Paturohman</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-sm font-medium text-navy shadow-sm">Bagas</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-sm font-medium text-navy shadow-sm">Aira</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-sm font-medium text-navy shadow-sm">Riyan</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-sm font-medium text-navy shadow-sm">Dimas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 10. FOOTER -->
+  <footer class="bg-navy text-slate-300 border-t border-white/10 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-sm">
+      <p class="font-semibold text-white">Temperature Control Trainer Portal · Teknik Elektro Universitas Pamulang</p>
+      <p class="text-xs text-slate-400 mt-1">Media informasi dan panduan praktikum Sensor dan Aktuator</p>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE JAVASCRIPT -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Simulator Elements
+    const setpointSlider = document.getElementById('setpointSlider');
+    const actualTempSlider = document.getElementById('actualTempSlider');
+    const setpointValue = document.getElementById('setpointValue');
+    const actualTempValue = document.getElementById('actualTempValue');
+    const hysteresisExplain = document.getElementById('hysteresisExplain');
+
+    // LCD Elements
+    const heroLcdTemp = document.getElementById('heroLcdTemp');
+    const heroLcdSet = document.getElementById('heroLcdSet');
+    const lcdLine1 = document.getElementById('lcdLine1');
+    const lcdLine2 = document.getElementById('lcdLine2');
+
+    // LED & Card Elements
+    const heroLedHeater = document.getElementById('heroLedHeater');
+    const heroLedFan = document.getElementById('heroLedFan');
+    const heroLedStatus = document.getElementById('heroLedStatus');
+    const heroKnobVisual = document.getElementById('heroKnobVisual');
+
+    const simLedHeater = document.getElementById('simLedHeater');
+    const simLedFan = document.getElementById('simLedFan');
+    const simLedStatus = document.getElementById('simLedStatus');
+    const simCardHeater = document.getElementById('simCardHeater');
+    const simCardFan = document.getElementById('simCardFan');
+    const simCardStatus = document.getElementById('simCardStatus');
+    const simStateHeater = document.getElementById('simStateHeater');
+    const simStateFan = document.getElementById('simStateFan');
+    const simStateStatus = document.getElementById('simStateStatus');
+    const simModeBadge = document.getElementById('simModeBadge');
+    const simKnobVisual = document.getElementById('simKnobVisual');
+
+    // Hysteresis 2 C -> deadband is +/- 1.0 C around Set Point
+    const HYSTERESIS = 2.0;
+
+    function updateSimulator() {
+      const sp = parseFloat(setpointSlider.value);
+      const temp = parseFloat(actualTempSlider.value);
+      const lowThreshold = sp - HYSTERESIS / 2;
+      const highThreshold = sp + HYSTERESIS / 2;
+
+      // Update slider numeric labels
+      setpointValue.textContent = `${sp.toFixed(1)} °C`;
+      actualTempValue.textContent = `${temp.toFixed(1)} °C`;
+
+      // Update knob rotation (-135deg at 20C to +135deg at 40C)
+      const angle = ((sp - 20) / 20) * 270 - 135;
+      heroKnobVisual.style.transform = `rotate(${angle}deg)`;
+      simKnobVisual.style.transform = `rotate(${angle}deg)`;
+
+      // Determine Actuator States (simple hysteresis/deadband)
+      let heaterOn = false;
+      let fanOn = false;
+      let modeText = 'STABIL';
+      let modeClass = 'bg-status text-navy';
+
+      if (temp <= lowThreshold) {
+        heaterOn = true;
+        fanOn = false;
+        modeText = 'HEATING';
+        modeClass = 'bg-heater text-white';
+      } else if (temp >= highThreshold) {
+        heaterOn = false;
+        fanOn = true;
+        modeText = 'COOLING';
+        modeClass = 'bg-fan text-white';
+      } else {
+        heaterOn = false;
+        fanOn = false;
+        modeText = 'STABIL';
+        modeClass = 'bg-status text-navy';
+      }
+
+      // Update Mode Badge
+      simModeBadge.textContent = modeText;
+      simModeBadge.className = `px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${modeClass}`;
+
+      // Update Hysteresis Explanation
+      hysteresisExplain.innerHTML = `Heater aktif jika suhu &le; <strong>${lowThreshold.toFixed(1)} °C</strong>. Fan aktif jika suhu &ge; <strong>${highThreshold.toFixed(1)} °C</strong>. Di antara <strong>${lowThreshold.toFixed(1)}–${highThreshold.toFixed(1)} °C</strong>, sistem berada pada area stabil (<em>deadband</em>).`;
+
+      // Update LCD displays
+      heroLcdTemp.textContent = `${temp.toFixed(1)} C`;
+      heroLcdSet.textContent = `${sp.toFixed(1)} C`;
+      lcdLine1.textContent = `T:${temp.toFixed(1)}C SP:${sp.toFixed(1)}C`;
+      lcdLine2.textContent = `HTR:${heaterOn ? 'ON ' : 'OFF'}  FAN:${fanOn ? 'ON ' : 'OFF'}`;
+
+      // Update Heater LEDs & Card
+      heroLedHeater.className = `w-6 h-6 rounded-full led-bulb ${heaterOn ? 'led-heater-on' : 'led-off'}`;
+      simLedHeater.className = `w-8 h-8 mx-auto rounded-full led-bulb mb-2 ${heaterOn ? 'led-heater-on' : 'led-off'}`;
+      simCardHeater.className = heaterOn
+        ? 'rounded-xl p-3.5 border border-heater/60 bg-heater/15 transition-all'
+        : 'rounded-xl p-3.5 border border-slate-700 bg-slate-800/60 transition-all';
+      simStateHeater.textContent = heaterOn ? 'AKTIF' : 'MATI';
+      simStateHeater.className = heaterOn
+        ? 'text-[11px] font-mono text-red-200 mt-1 font-bold'
+        : 'text-[11px] font-mono text-slate-400 mt-1 font-bold';
+
+      // Update Fan LEDs & Card
+      heroLedFan.className = `w-6 h-6 rounded-full led-bulb ${fanOn ? 'led-fan-on' : 'led-off'}`;
+      simLedFan.className = `w-8 h-8 mx-auto rounded-full led-bulb mb-2 ${fanOn ? 'led-fan-on' : 'led-off'}`;
+      simCardFan.className = fanOn
+        ? 'rounded-xl p-3.5 border border-fan/60 bg-fan/15 transition-all'
+        : 'rounded-xl p-3.5 border border-slate-700 bg-slate-800/60 transition-all';
+      simStateFan.textContent = fanOn ? 'AKTIF' : 'MATI';
+      simStateFan.className = fanOn
+        ? 'text-[11px] font-mono text-sky-200 mt-1 font-bold'
+        : 'text-[11px] font-mono text-slate-400 mt-1 font-bold';
+
+      // Status LED is always ON when system is powered
+      heroLedStatus.className = 'w-6 h-6 rounded-full led-bulb led-status-on';
+      simLedStatus.className = 'w-8 h-8 mx-auto rounded-full led-bulb led-status-on mb-2';
+      simStateStatus.textContent = (!heaterOn && !fanOn) ? 'TERCAPAI' : 'SIAGA';
+    }
+
+    // Quick preset helper
+    function applyPreset(actualTemp, setPoint) {
+      actualTempSlider.value = actualTemp;
+      setpointSlider.value = setPoint;
+      updateSimulator();
+    }
+
+    // Bind events
+    setpointSlider.addEventListener('input', updateSimulator);
+    actualTempSlider.addEventListener('input', updateSimulator);
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', updateSimulator);
+  </script>
+</body>
+</html>
